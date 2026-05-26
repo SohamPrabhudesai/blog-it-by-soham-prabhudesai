@@ -12,6 +12,11 @@
 
 ActiveRecord::Schema[8.0].define(version: 2026_05_26_090506) do
   create_table "posts", force: :cascade do |t|
+    t.text "title", null: false
+    t.text "description", null: false
+    t.integer "upvotes", null: false
+    t.integer "downvotes", null: false
+    t.boolean "is_bloggable", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
