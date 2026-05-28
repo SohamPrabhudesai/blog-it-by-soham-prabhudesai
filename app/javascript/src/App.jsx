@@ -9,7 +9,6 @@ import routes from "./routes";
 
 const App = () => (
   <Router>
-    {" "}
     <div className="neeto-ui-theme--dark flex h-screen w-screen overflow-hidden bg-neeto-ui-background">
       <Sidebar />
       <div className="flex flex-1 items-center justify-center">

@@ -6,6 +6,8 @@ class Post < ApplicationRecord
   validates :title, presence: true, length: { maximum: MAX_TITLE_LENGTH }
   validates :description, length: { maximum: MAX_DESCRIPTION_LENGTH }
   validates_inclusion_of :is_bloggable, in: [ true, false ]
+  validates :slug, uniqueness: true
+  validate :slug_not_changed
   before_create :set_slug
 
   private
