@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_26_090506) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_28_064831) do
   create_table "posts", force: :cascade do |t|
     t.text "title", null: false
     t.text "description", null: false
@@ -19,5 +19,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_26_090506) do
     t.boolean "is_bloggable", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug", null: false
+    t.index ["slug"], name: "index_posts_on_slug", unique: true
   end
 end
