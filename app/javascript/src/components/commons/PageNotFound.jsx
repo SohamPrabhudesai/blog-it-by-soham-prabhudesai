@@ -10,7 +10,6 @@ const PageNotFound = () => {
 
   return (
     <Container>
-      {" "}
       <div className="flex h-screen items-center justify-center">
         <NoData
           title={t("pageNotFound.title")}
