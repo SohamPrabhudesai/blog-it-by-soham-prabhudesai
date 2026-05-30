@@ -2,5 +2,24 @@
   "pageNotFound": {
     "title": "The page you're looking for can't be found",
     "label": "Back to home"
+  },
+  "posts": {
+    "add_post": "Add a new post",
+    "create_post": {
+      "title": "Create Post",
+      "submit": "Create post",
+      "cancel": "Cancel"
+    },
+    "no_posts": "No posts found to display",
+    "errors": {
+      "max_title_length_error": "Title cannot exceed 125 characters",
+      "max_description_length_error": "Description cannot exceed 10000 characters"
+    },
+    "create_form": {
+      "title": "Title",
+      "description": "Description",
+      "titlePlaceholder": "Enter a title for your post",
+      "descriptionPlaceholder": "Enter a description for your post"
+    }
   }
 }

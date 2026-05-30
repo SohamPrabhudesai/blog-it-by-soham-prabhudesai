@@ -11,6 +11,13 @@ module.exports = {
 
           background: "#121212",
 
+          border: "#2e2e2e",
+          button: {
+            text: {
+              active: "#2c2c2c",
+            },
+          },
+
           gray: {
             50: "#fafafa",
 

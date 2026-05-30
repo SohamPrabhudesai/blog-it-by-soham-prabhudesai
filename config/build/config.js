@@ -16,6 +16,11 @@ const alias = {
   components: absolutePath("src/components"),
   translations: absolutePath("src/translations"),
   assets: absolutePath("../assets"),
+  utils: absolutePath("src/utils"),
+  commons: absolutePath("src/components/commons"),
+  hooks: absolutePath("src/hooks"),
+  constants: absolutePath("src/constants"),
+  src: absolutePath("src"),
 };
 
 export { alias };
