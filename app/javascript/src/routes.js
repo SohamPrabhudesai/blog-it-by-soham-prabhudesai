@@ -1,4 +1,5 @@
 const routes = {
+  index: "/",
   posts: {
     index: "/posts",
     create: "/posts/create",

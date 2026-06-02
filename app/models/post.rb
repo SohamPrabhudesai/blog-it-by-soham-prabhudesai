@@ -3,6 +3,10 @@
 class Post < ApplicationRecord
   MAX_TITLE_LENGTH = 125
   MAX_DESCRIPTION_LENGTH = 10000
+  belongs_to :organisation
+  belongs_to :author, class_name: "User", foreign_key: "user_id"
+  has_many :post_categories, dependent: :destroy
+  has_many :categories, through: :post_categories
   validates :title, presence: true, length: { maximum: MAX_TITLE_LENGTH }
   validates :description, length: { maximum: MAX_DESCRIPTION_LENGTH }
   validates_inclusion_of :is_bloggable, in: [ true, false ]

@@ -4,18 +4,20 @@ class PostsController < ApplicationController
   before_action :load_post!, only: :show
 
   def index
-    posts = Post.all
-    render status: :ok, json: { posts: }
+    @posts = Post.all
+    render
   end
 
   def create
     post = Post.new(post_params)
+
     post.save!
+
     render_notice(t("successfully_created"))
   end
 
   def show
-    render_json({ post: @post })
+    render
   end
 
   private
@@ -25,6 +27,6 @@ class PostsController < ApplicationController
     end
 
     def post_params
-      params.require(:post).permit(:title, :description)
+      params.require(:post).permit(:title, :description, :user_id, :organisation_id, category_ids: [])
     end
 end

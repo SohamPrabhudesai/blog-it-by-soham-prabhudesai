@@ -5,9 +5,10 @@ import App from "../src/App";
 import "../../../node_modules/@bigbinary/neetoui/dist/index.css";
 import "../../../node_modules/react-toastify/dist/ReactToastify.min.css";
 
-import { setAuthHeaders } from "apis/axios";
+import { setAuthHeaders, registerIntercepts } from "apis/axios";
 import { initializeLogger } from "common/logger";
 
+registerIntercepts();
 initializeLogger();
 setAuthHeaders();
 

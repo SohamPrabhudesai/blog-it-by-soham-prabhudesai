@@ -10,7 +10,11 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-  resources :posts, only: %i[index create show], param: :slug
+  constraints(lambda { |req| req.format == :json }) do
+    resources :posts, only: %i[index create show], param: :slug
+    resources :categories, only: :index
+
+  end
   # Defines the root path route ("/")
   # root "posts#index"
   root "home#index"

@@ -13,13 +13,19 @@
     "no_posts": "No posts found to display",
     "errors": {
       "max_title_length_error": "Title cannot exceed 125 characters",
-      "max_description_length_error": "Description cannot exceed 10000 characters"
+      "max_description_length_error": "Description cannot exceed 10000 characters",
+      "min_categories_error": "Must select at least one category"
     },
     "create_form": {
       "title": "Title",
       "description": "Description",
       "titlePlaceholder": "Enter a title for your post",
-      "descriptionPlaceholder": "Enter a description for your post"
+      "descriptionPlaceholder": "Enter a description for your post",
+      "category": "Category",
+      "categoryPlaceholder": "Select category"
+    },
+    "categories_pane": {
+      "header": "Categories"
     }
   }
 }

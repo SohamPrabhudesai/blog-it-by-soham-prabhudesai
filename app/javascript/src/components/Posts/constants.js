@@ -16,4 +16,8 @@ export const CREATE_POST_FORM_VALIDATION_SCHEMA = yup.object().shape({
       MAX_POST_DESCRIPTION_LENGTH,
       i18n.t("posts.errors.max_description_length_error")
     ),
+  category: yup
+    .array()
+    .required()
+    .min(1, i18n.t("posts.errors.min_categories_error")),
 });

@@ -30,9 +30,11 @@ const PostsList = () => {
         <div className="flex h-screen w-full flex-col justify-center gap-2 p-4">
           <div className="flex h-screen w-full justify-between self-start px-2">
             <Typography style="h1">Blog Posts</Typography>
-            <Link to="/posts/create">
-              <Button label={t("posts.add_post")} />
-            </Link>
+            <Button
+              className="h-fit"
+              label={t("posts.add_post")}
+              to={routes.posts.create}
+            />
           </div>
           <Typography>{t("posts.no_posts")}</Typography>
         </div>
@@ -54,8 +56,9 @@ const PostsList = () => {
         <div className="flex flex-col gap-4">
           {posts.map(post => (
             <PostItem
+              author={post.author}
+              categories={post.categories}
               date={post.created_at}
-              description={post.description}
               key={post.id}
               slug={post.slug}
               title={post.title}

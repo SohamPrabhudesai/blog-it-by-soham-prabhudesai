@@ -39,6 +39,8 @@ module.exports = {
           },
 
           primary: {
+            button: "#00a883",
+
             50: "#f0f9f7",
 
             100: "#e1f3ee",

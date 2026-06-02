@@ -2,6 +2,7 @@ import React from "react";
 
 import { Typography } from "@bigbinary/neetoui";
 import Container from "commons/Container";
+import { useFetchCategories } from "hooks/reactQuery/useCategoriesApi";
 import { useCreatePost } from "hooks/reactQuery/usePostsApi";
 import { useTranslation } from "react-i18next";
 
@@ -10,8 +11,15 @@ import Form from "./Form";
 const Create = ({ history }) => {
   const { t } = useTranslation();
   const { mutate: createPost } = useCreatePost();
+  const { data: { categories = {} } = {} } = useFetchCategories();
   const handleSubmit = values => {
-    createPost(values);
+    createPost({
+      title: values.title,
+      description: values.description,
+      category_ids: values.category.map(category => category.id),
+      user_id: 1,
+      organisation_id: 1,
+    });
     history.push("/posts");
   };
 
@@ -21,7 +29,7 @@ const Create = ({ history }) => {
         <Typography className="m-2 mb-4" style="h1">
           {t("posts.create_post.title")}
         </Typography>
-        <Form handleSubmit={handleSubmit} />
+        <Form categories={categories} handleSubmit={handleSubmit} />
       </div>
     </Container>
   );
