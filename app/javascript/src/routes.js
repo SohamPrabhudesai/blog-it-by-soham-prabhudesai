@@ -1,5 +1,9 @@
 const routes = {
   index: "/",
+  authentication: {
+    signup: "/signup",
+    login: "/login",
+  },
   posts: {
     index: "/posts",
     create: "/posts/create",

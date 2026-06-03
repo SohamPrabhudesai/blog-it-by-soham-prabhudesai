@@ -1,4 +1,45 @@
 {
+  "authentication": {
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Enter your name",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email address",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+
+      "password_confirmation": "Confirm Password",
+      "cancel": "Cancel",
+      "signup": {
+        "title": "Create your account",
+        "option": "Already have an account?",
+        "link": "Log in",
+        "submit": "Sign Up"
+      },
+      "login": {
+        "title": "Welcome Back",
+        "option": "Don't have an account?",
+        "link": "Sign up",
+        "submit": "Login"
+      },
+
+      "errors": {
+        "name_required": "Name is required.",
+        "email_required": "Email is required.",
+        "password_required": "Password is required.",
+        "password_confirmation_required": "Password confirmation is required.",
+        "max_user_name_length_error": "Name cannot exceed 255 characters.",
+        "max_user_email_length_error": "Email cannot exceed 255 characters.",
+        "min_password_length_error": "Password must be at least 6 characters long.",
+        "password_must_match_error": "Passwords must match.",
+        "invalid_email_error": "Please enter a valid email address."
+      }
+    }
+  },
+  "user": {
+    "logout": "Logout"
+  },
   "pageNotFound": {
     "title": "The page you're looking for can't be found",
     "label": "Back to home"

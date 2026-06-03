@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 class PostsController < ApplicationController
+  # skip_before_action :authenticate_user_using_x_auth_token
   before_action :load_post!, only: :show
+  before_action :load_posts_for_user_organisation!, only: :index
 
   def index
-    @posts = Post.all
     render
   end
 
@@ -13,7 +14,7 @@ class PostsController < ApplicationController
 
     post.save!
 
-    render_notice(t("successfully_created"))
+    render_notice(t("successfully_created", entity: "Post"))
   end
 
   def show
@@ -21,6 +22,11 @@ class PostsController < ApplicationController
   end
 
   private
+
+    def load_posts_for_user_organisation!
+      user = User.find(params[:user_id])
+      @posts = Post.where(organisation_id: user.organisation_id)
+    end
 
     def load_post!
       @post = Post.find_by!(slug: params[:slug])

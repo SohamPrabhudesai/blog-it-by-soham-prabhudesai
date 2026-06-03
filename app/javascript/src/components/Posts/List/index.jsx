@@ -27,8 +27,8 @@ const PostsList = () => {
   if (either(isNil, isEmpty)(posts)) {
     return (
       <Container>
-        <div className="flex h-screen w-full flex-col justify-center gap-2 p-4">
-          <div className="flex h-screen w-full justify-between self-start px-2">
+        <div className="flex h-screen w-full flex-col items-center justify-start gap-2 p-4">
+          <div className="mb-72 flex h-fit w-full justify-between self-start px-2">
             <Typography style="h1">Blog Posts</Typography>
             <Button
               className="h-fit"
@@ -36,7 +36,9 @@ const PostsList = () => {
               to={routes.posts.create}
             />
           </div>
-          <Typography>{t("posts.no_posts")}</Typography>
+          <Typography className="text-neeto-ui-white" style="h2">
+            {t("posts.no_posts")}
+          </Typography>
         </div>
       </Container>
     );

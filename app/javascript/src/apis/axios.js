@@ -21,6 +21,11 @@ const setAuthHeaders = () => {
   }
 };
 
+const resetAuthTokens = () => {
+  delete axios.defaults.headers["X-Auth-Email"];
+  delete axios.defaults.headers["X-Auth-Token"];
+};
+
 const handleSuccessResponse = response => {
   if (response) {
     response.success = response.status === 200;
@@ -32,9 +37,17 @@ const handleSuccessResponse = response => {
   return response;
 };
 
-const handleErrorReponse = axiosErrorObject => {
+const handleErrorResponse = axiosErrorObject => {
   if (axiosErrorObject.response?.status === 401) {
-    setToLocalStorage({ authToken: null, email: null, userId: null });
+    setToLocalStorage({
+      authToken: null,
+      email: null,
+      userId: null,
+      userName: null,
+    });
+
+    resetAuthTokens();
+
     setTimeout(() => {
       window.location.href = "/";
     }, 2000);
@@ -52,8 +65,8 @@ const handleErrorReponse = axiosErrorObject => {
 
 const registerIntercepts = () => {
   axios.interceptors.response.use(handleSuccessResponse, error =>
-    handleErrorReponse(error)
+    handleErrorResponse(error)
   );
 };
 
-export { setAuthHeaders, registerIntercepts };
+export { setAuthHeaders, registerIntercepts, resetAuthTokens };

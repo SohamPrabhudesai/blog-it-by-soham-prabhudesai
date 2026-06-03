@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   constraints(lambda { |req| req.format == :json }) do
     resources :posts, only: %i[index create show], param: :slug
     resources :categories, only: :index
+    resources :users, only: %i[index create]
+    resource :session, only: %i[create destroy]
 
   end
   # Defines the root path route ("/")

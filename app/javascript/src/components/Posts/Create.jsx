@@ -5,6 +5,7 @@ import Container from "commons/Container";
 import { useFetchCategories } from "hooks/reactQuery/useCategoriesApi";
 import { useCreatePost } from "hooks/reactQuery/usePostsApi";
 import { useTranslation } from "react-i18next";
+import routes from "src/routes";
 
 import Form from "./Form";
 
@@ -20,7 +21,7 @@ const Create = ({ history }) => {
       user_id: 1,
       organisation_id: 1,
     });
-    history.push("/posts");
+    history.push(routes.index);
   };
 
   return (

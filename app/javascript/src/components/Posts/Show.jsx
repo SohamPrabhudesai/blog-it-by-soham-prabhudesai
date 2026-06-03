@@ -26,12 +26,7 @@ const Show = () => {
   return (
     <Container>
       <div className="flex h-screen w-full flex-col justify-start gap-10 overflow-y-scroll p-12 text-neeto-ui-white">
-        <Button
-          className="w-fit"
-          icon={Left}
-          style="text"
-          to={routes.posts.index}
-        />
+        <Button className="w-fit" icon={Left} style="text" to={routes.index} />
         <div className="flex gap-2">
           {post.categories?.map(category => (
             <CategoryTag key={category.id} name={category.name} />
