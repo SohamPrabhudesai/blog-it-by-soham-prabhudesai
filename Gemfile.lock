@@ -231,6 +231,8 @@ GEM
     public_suffix (7.0.5)
     puma (8.0.1)
       nio4r (~> 2.0)
+    pundit (2.5.2)
+      activesupport (>= 3.0.0)
     raabro (1.4.0)
     racc (1.8.1)
     rack (3.2.6)
@@ -423,6 +425,7 @@ DEPENDENCIES
   jsbundling-rails
   kamal
   puma (>= 5.0)
+  pundit
   rails (~> 8.0.0)
   react-rails (~> 2.7.1)
   rubocop

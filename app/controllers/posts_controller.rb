@@ -3,10 +3,14 @@
 class PostsController < ApplicationController
   # skip_before_action :authenticate_user_using_x_auth_token
   before_action :load_post!, only: :show
+  before_action :authorize_post!, only: %i[show]
   before_action :load_posts_for_user_organisation!, only: :index
 
+  after_action :verify_authorized_post, only: %i[show]
+  after_action :verify_policy_scoped, only: %i[index]
+
   def index
-    render
+    @posts = policy_scope(Post)
   end
 
   def create
@@ -30,6 +34,10 @@ class PostsController < ApplicationController
 
     def load_post!
       @post = Post.find_by!(slug: params[:slug])
+    end
+
+    def authorize_post!
+      authorize @post
     end
 
     def post_params
