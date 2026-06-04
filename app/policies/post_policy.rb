@@ -8,7 +8,20 @@ class PostPolicy
   end
 
   def show?
-    post.organisation_id == user.organisation_id
+    if post.status === "draft"
+      post.user_id == user.id
+    else
+      post.organisation_id == user.organisation_id
+
+    end
+  end
+
+  def update?
+    post.author.id == user.id
+  end
+
+  def destroy?
+    update?
   end
 
   class Scope
@@ -19,7 +32,7 @@ class PostPolicy
     end
 
     def resolve
-      scope.where(organisation_id: user.organisation_id)
+      scope.where(organisation_id: user.organisation_id, status: "published")
     end
   end
 end

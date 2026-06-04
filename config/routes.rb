@@ -11,7 +11,8 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   constraints(lambda { |req| req.format == :json }) do
-    resources :posts, only: %i[index create show], param: :slug
+    resources :posts, except: %i[edit new], param: :slug
+    resources :my_posts, only: %i[index]
     resources :categories, only: :index
     resources :users, only: %i[index create]
     resource :session, only: %i[create destroy]

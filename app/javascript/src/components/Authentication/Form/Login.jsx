@@ -28,7 +28,7 @@ const Login = ({ t, handleSubmit }) => (
         onSubmit: handleSubmit,
       }}
     >
-      {({ values, errors, setFieldValue, submitForm, touched }) => (
+      {({ values, errors, setFieldValue, touched }) => (
         <div className="flex h-full w-[50vw] min-w-[350px] max-w-[700px] flex-col gap-4 rounded-md border-2 border-neeto-ui-border px-8 py-8 shadow-md shadow-neeto-ui-button-text-active">
           <div className="mb-8 flex flex-col items-center justify-center gap-2">
             <Typography className="font-bold text-neeto-ui-white" style="h2">
@@ -92,7 +92,7 @@ const Login = ({ t, handleSubmit }) => (
               <Button
                 className="px-5 py-2"
                 label={t("authentication.form.login.submit")}
-                onClick={submitForm}
+                type="submit"
               />
             </div>
           </div>

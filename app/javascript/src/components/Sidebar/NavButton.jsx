@@ -7,24 +7,30 @@ import {
   useLocation,
 } from "react-router-dom/cjs/react-router-dom.min";
 
-const NavButton = ({
-  icon,
-  route,
-  onClick,
-  disabled = false,
-  isActive: customIsActive,
-  disableCondition,
-}) => {
+const NavButton = ({ icon, routes = [], onClick }) => {
   const history = useHistory();
   const location = useLocation();
 
-  const isRouteActive = route ? location.pathname === route : false;
+  const isActive = routes.some(route => {
+    if (route === location.pathname) return true;
 
-  const active = customIsActive !== undefined ? customIsActive : isRouteActive;
+    if (route.includes(":slug") && location.pathname.endsWith("/edit")) {
+      return route.endsWith("/edit");
+    }
+
+    return false;
+  });
 
   const handleClick = () => {
-    if (onClick) onClick();
-    else if (route) history.push(route);
+    if (onClick) {
+      onClick();
+
+      return;
+    }
+
+    if (routes.length > 0) {
+      history.push(routes[0]);
+    }
   };
 
   return (
@@ -32,11 +38,8 @@ const NavButton = ({
       icon={icon}
       style="text"
       className={classNames("rounded-md p-2", {
-        "bg-neeto-ui-button-text-active": active,
+        "bg-neeto-ui-button-text-active": isActive,
       })}
-      disabled={
-        disableCondition ? disableCondition(location.pathname) : disabled
-      }
       onClick={handleClick}
     />
   );

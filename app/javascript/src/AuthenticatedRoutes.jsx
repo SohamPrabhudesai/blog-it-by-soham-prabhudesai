@@ -1,12 +1,15 @@
 import React from "react";
 
 import PageNotFound from "components/commons/PageNotFound";
-import { CreatePost, ShowPost } from "components/Posts";
+import MyPost from "components/MyPost";
+import { CreatePost, ShowPost, EditPost } from "components/Posts";
 import PostsList from "components/Posts/List";
 import { either, isNil, isEmpty } from "ramda";
 import { Route, Switch, Redirect } from "react-router-dom";
 import routes from "src/routes";
 import { getFromLocalStorage } from "utils/storage";
+
+import UnauthorizedPostAccess from "./components/Authentication/Errors/UnauthorizedPostAccess";
 
 const PrivateRoute = () => {
   const authToken = getFromLocalStorage("authToken");
@@ -20,6 +23,13 @@ const PrivateRoute = () => {
       <Route exact component={PostsList} path={routes.index} />
       <Route exact component={CreatePost} path={routes.posts.create} />
       <Route exact component={ShowPost} path={routes.posts.show} />
+      <Route exact component={MyPost} path={routes.myposts} />
+      <Route exact component={EditPost} path={routes.posts.edit} />
+      <Route
+        exact
+        component={UnauthorizedPostAccess}
+        path={routes.authentication.unauthorized_post_access}
+      />
       <Route component={PageNotFound} path="*" />
     </Switch>
   );

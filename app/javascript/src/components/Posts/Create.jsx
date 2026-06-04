@@ -6,6 +6,7 @@ import { useFetchCategories } from "hooks/reactQuery/useCategoriesApi";
 import { useCreatePost } from "hooks/reactQuery/usePostsApi";
 import { useTranslation } from "react-i18next";
 import routes from "src/routes";
+import { getFromLocalStorage } from "utils/storage";
 
 import Form from "./Form";
 
@@ -13,12 +14,13 @@ const Create = ({ history }) => {
   const { t } = useTranslation();
   const { mutate: createPost } = useCreatePost();
   const { data: { categories = {} } = {} } = useFetchCategories();
+  const currentUserId = getFromLocalStorage("authUserId");
   const handleSubmit = values => {
     createPost({
       title: values.title,
       description: values.description,
       category_ids: values.category.map(category => category.id),
-      user_id: 1,
+      user_id: currentUserId,
       organisation_id: 1,
     });
     history.push(routes.index);

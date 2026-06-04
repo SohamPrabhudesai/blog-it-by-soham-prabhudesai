@@ -35,7 +35,8 @@
         "password_must_match_error": "Passwords must match.",
         "invalid_email_error": "Please enter a valid email address."
       }
-    }
+    },
+    "unauthorized_post_access": "You're not authorized to access this post"
   },
   "user": {
     "logout": "Logout"
@@ -44,12 +45,38 @@
     "title": "The page you're looking for can't be found",
     "label": "Back to home"
   },
+  "myposts": {
+    "title": "My Posts"
+  },
   "posts": {
     "add_post": "Add a new post",
     "create_post": {
       "title": "Create Post",
       "submit": "Create post",
       "cancel": "Cancel"
+    },
+    "status": {
+      "draft": "Draft"
+    },
+    "draft": {
+      "saved_at": "Last saved at {{time}}"
+    },
+    "edit_post": {
+      "unpublish": "Unpublish",
+      "publish": "Publish",
+      "delete": "Delete",
+      "title": "Edit Post",
+      "cancel": "Cancel",
+      "deleteAlert": {
+        "title": "Delete post",
+        "message": "Are you sure you want to delete the post?"
+      }
+    },
+    "edit_form": {
+      "publish": "Publish",
+      "delete": "Delete",
+      "title": "Edit Post",
+      "save_draft": "Save draft"
     },
     "no_posts": "No posts found to display",
     "errors": {
@@ -66,7 +93,8 @@
       "categoryPlaceholder": "Select category"
     },
     "categories_pane": {
-      "header": "Categories"
+      "header": "Categories",
+      "clear": "Clear filters"
     }
   }
 }

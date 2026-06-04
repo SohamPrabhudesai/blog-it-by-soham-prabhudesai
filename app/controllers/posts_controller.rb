@@ -2,15 +2,18 @@
 
 class PostsController < ApplicationController
   # skip_before_action :authenticate_user_using_x_auth_token
-  before_action :load_post!, only: :show
-  before_action :authorize_post!, only: %i[show]
-  before_action :load_posts_for_user_organisation!, only: :index
+  before_action :load_post!, only: %i[show update destroy]
+  before_action :authorize_post!, only: %i[show update destroy]
 
-  after_action :verify_authorized_post, only: %i[show]
+  after_action :verify_authorized, only: %i[show update destroy]
   after_action :verify_policy_scoped, only: %i[index]
 
   def index
     @posts = policy_scope(Post)
+
+    if params[:categories].present?
+      @posts = @posts.joins(:categories).where(categories: { id: params[:categories] }).distinct
+    end
   end
 
   def create
@@ -25,12 +28,18 @@ class PostsController < ApplicationController
     render
   end
 
-  private
+  def update
+    @post.update!(post_params)
 
-    def load_posts_for_user_organisation!
-      user = User.find(params[:user_id])
-      @posts = Post.where(organisation_id: user.organisation_id)
-    end
+    render_notice(t("successfully_updated", entity: "Post")) unless params.key?(:quiet)
+  end
+
+  def destroy
+    @post.destroy!
+    render_notice(t("successfully_deleted", entity: "Post"))
+  end
+
+  private
 
     def load_post!
       @post = Post.find_by!(slug: params[:slug])
@@ -41,6 +50,6 @@ class PostsController < ApplicationController
     end
 
     def post_params
-      params.require(:post).permit(:title, :description, :user_id, :organisation_id, category_ids: [])
+      params.require(:post).permit(:title, :description, :user_id, :organisation_id, :status, category_ids: [])
     end
 end

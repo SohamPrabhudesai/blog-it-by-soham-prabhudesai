@@ -5,8 +5,9 @@ json.post do
     :id,
     :slug,
     :title,
-    :description
-
+    :description,
+    :updated_at,
+    :status
   json.author do
     json.extract! @post.author,
       :id,

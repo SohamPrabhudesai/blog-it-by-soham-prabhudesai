@@ -1,22 +1,18 @@
 import React from "react";
 
 import { NoData } from "@bigbinary/neetoui";
-import { useTranslation } from "react-i18next";
+import withT from "utils/withT";
 
-const PageNotFound = () => {
-  const { t } = useTranslation();
+const PageNotFound = ({ t, title = "pageNotFound.title" }) => (
+  <div className="flex h-screen w-screen items-center justify-center">
+    <NoData
+      title={t(title)}
+      primaryButtonProps={{
+        label: t("pageNotFound.label"),
+        to: "/",
+      }}
+    />
+  </div>
+);
 
-  return (
-    <div className="flex h-screen w-screen items-center justify-center">
-      <NoData
-        title={t("pageNotFound.title")}
-        primaryButtonProps={{
-          label: t("pageNotFound.label"),
-          to: "/",
-        }}
-      />
-    </div>
-  );
-};
-
-export default PageNotFound;
+export default withT(PageNotFound);

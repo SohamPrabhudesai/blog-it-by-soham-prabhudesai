@@ -1,12 +1,15 @@
 import React from "react";
 
-import { Left } from "@bigbinary/neeto-icons";
-import { Avatar, Typography, Button } from "@bigbinary/neetoui";
+import { Edit, Left } from "@bigbinary/neeto-icons";
+import { Avatar, Typography, Button, Tag } from "@bigbinary/neetoui";
+import classNames from "classnames";
 import Container from "commons/Container";
 import PageLoader from "commons/PageLoader";
 import { useShowPost } from "hooks/reactQuery/usePostsApi";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import routes from "src/routes";
+import { getFromLocalStorage } from "utils/storage";
 
 import CategoryTag from "./Category/Tag";
 import { formatDate } from "./utils";
@@ -14,6 +17,8 @@ import { formatDate } from "./utils";
 const Show = () => {
   const { slug } = useParams();
   const { data: { post = {} } = {}, isLoading } = useShowPost(slug);
+  const currentUserId = getFromLocalStorage("authUserId");
+  const { t } = useTranslation();
 
   if (isLoading) {
     return (
@@ -32,7 +37,23 @@ const Show = () => {
             <CategoryTag key={category.id} name={category.name} />
           ))}
         </div>
-        <Typography style="h1">{post.title}</Typography>
+        <div className="flex w-full justify-between">
+          <Typography style="h1">{post.title}</Typography>
+          <div className="flex w-fit items-center gap-4 px-2">
+            {post.status === "draft" && (
+              <Tag label={t("posts.status.draft")} style="danger" />
+            )}
+            <Button
+              icon={Edit}
+              style="text"
+              to={routes.posts.editPost(post.slug)}
+              tooltipProps={{ content: "Edit post", position: "top" }}
+              className={classNames({
+                invisible: currentUserId !== post.author.id,
+              })}
+            />
+          </div>
+        </div>
         <div className="flex gap-4 p-2">
           <Avatar size="large" user={{ name: post.author.name }} />
           <div className="flex flex-col gap-1">

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_02_135246) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_04_131350) do
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -43,6 +43,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_02_135246) do
     t.string "slug", null: false
     t.integer "user_id", null: false
     t.integer "organisation_id", null: false
+    t.string "status", default: "published", null: false
+    t.datetime "published_at", null: false
     t.index ["organisation_id"], name: "index_posts_on_organisation_id"
     t.index ["slug"], name: "index_posts_on_slug", unique: true
     t.index ["user_id"], name: "index_posts_on_user_id"
