@@ -17,7 +17,7 @@ class PostPolicy
   end
 
   def update?
-    post.author.id == user.id
+    post.user_id == user.id
   end
 
   def destroy?
