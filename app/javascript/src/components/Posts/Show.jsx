@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Edit, Left } from "@bigbinary/neeto-icons";
+import { Edit } from "@bigbinary/neeto-icons";
 import { Avatar, Typography, Button, Tag } from "@bigbinary/neetoui";
 import classNames from "classnames";
 import Container from "commons/Container";
@@ -31,7 +31,6 @@ const Show = () => {
   return (
     <Container>
       <div className="flex h-screen w-full flex-col justify-start gap-10 overflow-y-scroll p-12 text-neeto-ui-white">
-        <Button className="w-fit" icon={Left} style="text" to={routes.index} />
         <div className="flex gap-2">
           {post.categories?.map(category => (
             <CategoryTag key={category.id} name={category.name} />

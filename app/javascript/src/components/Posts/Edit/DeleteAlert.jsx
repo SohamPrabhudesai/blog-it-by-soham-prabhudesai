@@ -6,6 +6,7 @@ import withT from "utils/withT";
 const DeleteAlert = ({ t, isOpen, onClose, onSubmit }) => (
   <Alert
     cancelButtonLabel={t("posts.edit_post.cancel")}
+    className="neeto-ui-theme--dark text-neeto-ui-white"
     closeOnOutsideClick={false}
     isOpen={isOpen}
     message={t("posts.edit_post.deleteAlert.message")}

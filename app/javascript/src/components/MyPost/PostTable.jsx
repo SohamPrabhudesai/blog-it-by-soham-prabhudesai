@@ -27,7 +27,7 @@ const PostTable = ({ posts, handleDelete, handleStatusChange }) => {
           width: 150,
           render: (_, post) => (
             <Link to={routes.posts.editPost(post.slug)}>
-              <Typography>{post.title}</Typography>
+              <Typography className="underline">{post.title}</Typography>
             </Link>
           ),
         },

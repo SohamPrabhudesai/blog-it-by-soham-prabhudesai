@@ -10,7 +10,7 @@ class PostsController < ApplicationController
 
   def index
     @posts = policy_scope(Post)
-
+    @posts = @posts.includes(:categories, :author)
     if params[:categories].present?
       @posts = @posts.joins(:categories).where(categories: { id: params[:categories] }).distinct
     end

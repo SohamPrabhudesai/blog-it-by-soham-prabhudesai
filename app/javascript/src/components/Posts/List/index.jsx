@@ -7,7 +7,6 @@ import PageLoader from "components/commons/PageLoader";
 import { useFetchPosts } from "hooks/reactQuery/usePostsApi";
 import { isNil, isEmpty, either } from "ramda";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import routes from "src/routes";
 
 import PostItem from "./Item";
@@ -44,9 +43,7 @@ const PostsList = () => {
                 style="text"
                 onClick={() => setIsFilterPaneOpen(true)}
               />
-              <Link to={routes.posts.create}>
-                <Button label={t("posts.add_post")} />
-              </Link>
+              <Button label={t("posts.add_post")} to={routes.posts.create} />
             </div>
           </div>
           <Typography className="m-auto text-neeto-ui-white" style="h2">
@@ -75,9 +72,7 @@ const PostsList = () => {
               style="text"
               onClick={() => setIsFilterPaneOpen(true)}
             />
-            <Link to={routes.posts.create}>
-              <Button label={t("posts.add_post")} />
-            </Link>
+            <Button label={t("posts.add_post")} to={routes.posts.create} />
           </div>
         </div>
         <div className="flex flex-col gap-4">
