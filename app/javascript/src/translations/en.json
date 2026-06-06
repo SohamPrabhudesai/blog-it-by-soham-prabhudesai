@@ -25,18 +25,18 @@
       },
 
       "errors": {
-        "name_required": "Name is required.",
-        "email_required": "Email is required.",
-        "password_required": "Password is required.",
-        "password_confirmation_required": "Password confirmation is required.",
-        "max_user_name_length_error": "Name cannot exceed 255 characters.",
-        "max_user_email_length_error": "Email cannot exceed 255 characters.",
-        "min_password_length_error": "Password must be at least 6 characters long.",
-        "password_must_match_error": "Passwords must match.",
-        "invalid_email_error": "Please enter a valid email address."
+        "nameRequired": "Name is required.",
+        "emailRequired": "Email is required.",
+        "passwordRequired": "Password is required.",
+        "passwordConfirmationRequired": "Password confirmation is required.",
+        "maxUserNameLengthError": "Name cannot exceed 255 characters.",
+        "maxUserEmailLengthError": "Email cannot exceed 255 characters.",
+        "minPasswordLengthError": "Password must be at least 6 characters long.",
+        "passwordMustMatchError": "Passwords must match.",
+        "invalidEmailError": "Please enter a valid email address."
       }
     },
-    "unauthorized_post_access": "You're not authorized to access this post"
+    "unauthorizedPostAccess": "You're not authorized to access this post"
   },
   "user": {
     "logout": "Logout"
@@ -49,8 +49,8 @@
     "title": "My Posts"
   },
   "posts": {
-    "add_post": "Add a new post",
-    "create_post": {
+    "addPost": "Add a new post",
+    "createPost": {
       "title": "Create Post",
       "submit": "Create post",
       "cancel": "Cancel"
@@ -59,9 +59,9 @@
       "draft": "Draft"
     },
     "draft": {
-      "saved_at": "Last saved at {{time}}"
+      "savedAt": "Last saved at {{time}}"
     },
-    "edit_post": {
+    "editPost": {
       "unpublish": "Unpublish",
       "publish": "Publish",
       "delete": "Delete",
@@ -72,19 +72,19 @@
         "message": "Are you sure you want to delete the post?"
       }
     },
-    "edit_form": {
+    "editForm": {
       "publish": "Publish",
       "delete": "Delete",
       "title": "Edit Post",
       "save_draft": "Save draft"
     },
-    "no_posts": "No posts found to display",
+    "noPosts": "No posts found to display",
     "errors": {
-      "max_title_length_error": "Title cannot exceed 125 characters",
-      "max_description_length_error": "Description cannot exceed 10000 characters",
-      "min_categories_error": "Must select at least one category"
+      "maxTitleLengthError": "Title cannot exceed 125 characters",
+      "maxDescriptionLengthError": "Description cannot exceed 10000 characters",
+      "minCategoriesArray": "Must select at least one category"
     },
-    "create_form": {
+    "createForm": {
       "title": "Title",
       "description": "Description",
       "titlePlaceholder": "Enter a title for your post",
@@ -92,7 +92,7 @@
       "category": "Category",
       "categoryPlaceholder": "Select category"
     },
-    "categories_pane": {
+    "categoriesPane": {
       "header": "Categories",
       "clear": "Clear filters"
     }

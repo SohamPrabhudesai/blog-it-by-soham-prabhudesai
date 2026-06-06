@@ -28,7 +28,7 @@ const PrivateRoute = () => {
       <Route
         exact
         component={UnauthorizedPostAccess}
-        path={routes.authentication.unauthorized_post_access}
+        path={routes.authentication.unauthorizedPostAccess}
       />
       <Route component={PageNotFound} path="*" />
     </Switch>

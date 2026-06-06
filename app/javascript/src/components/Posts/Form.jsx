@@ -39,11 +39,11 @@ const Form = ({ t, handleSubmit, categories }) => (
             required
             className="w-full"
             error={touched.title && errors.title}
-            label={t("posts.create_form.title")}
+            label={t("posts.createForm.title")}
             labelProps={{ className: "text-xl font-bold" }}
             maxLength={MAX_POST_TITLE_LENGTH}
             name="title"
-            placeholder={t("posts.create_form.titlePlaceholder")}
+            placeholder={t("posts.createForm.titlePlaceholder")}
             size="large"
             value={values.title}
             onChange={event => {
@@ -56,12 +56,12 @@ const Form = ({ t, handleSubmit, categories }) => (
             isSearchable
             required
             error={touched.category && errors.category}
-            label={t("posts.create_form.category")}
+            label={t("posts.createForm.category")}
             labelProps={{ className: "text-xl font-bold" }}
             name="category"
             optionRemapping={{ label: "name", value: "id" }}
             options={categories}
-            placeholder={t("posts.create_form.categoryPlaceholder")}
+            placeholder={t("posts.createForm.categoryPlaceholder")}
             size="large"
             values={values.category}
             onChange={selectedOptions => {
@@ -72,11 +72,11 @@ const Form = ({ t, handleSubmit, categories }) => (
             required
             className="w-full"
             error={touched.description && errors.description}
-            label={t("posts.create_form.description")}
+            label={t("posts.createForm.description")}
             labelProps={{ className: "text-xl font-bold" }}
             maxLength={MAX_POST_DESCRIPTION_LENGTH}
             name="description"
-            placeholder={t("posts.create_form.descriptionPlaceholder")}
+            placeholder={t("posts.createForm.descriptionPlaceholder")}
             size="large"
             value={values.description}
             onChange={event => {
@@ -85,14 +85,11 @@ const Form = ({ t, handleSubmit, categories }) => (
           />
           <div className="flex w-full justify-end gap-2 self-end">
             <Button
-              label={t("posts.create_post.cancel")}
+              label={t("posts.createPost.cancel")}
               style="tertiary"
               type="reset"
             />
-            <Button
-              label={t("posts.create_post.submit")}
-              onClick={submitForm}
-            />
+            <Button label={t("posts.createPost.submit")} onClick={submitForm} />
           </div>
         </div>
       )}

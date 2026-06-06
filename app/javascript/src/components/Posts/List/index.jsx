@@ -43,11 +43,11 @@ const PostsList = () => {
                 style="text"
                 onClick={() => setIsFilterPaneOpen(true)}
               />
-              <Button label={t("posts.add_post")} to={routes.posts.create} />
+              <Button label={t("posts.addPost")} to={routes.posts.create} />
             </div>
           </div>
           <Typography className="m-auto text-neeto-ui-white" style="h2">
-            {t("posts.no_posts")}
+            {t("posts.noPosts")}
           </Typography>
         </div>
         <FiltersPane
@@ -72,7 +72,7 @@ const PostsList = () => {
               style="text"
               onClick={() => setIsFilterPaneOpen(true)}
             />
-            <Button label={t("posts.add_post")} to={routes.posts.create} />
+            <Button label={t("posts.addPost")} to={routes.posts.create} />
           </div>
         </div>
         <div className="flex flex-col gap-4">

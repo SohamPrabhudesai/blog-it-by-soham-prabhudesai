@@ -30,7 +30,7 @@ const Create = ({ history }) => {
     <Container>
       <div className="h-screen w-full flex-col justify-center gap-4 p-4">
         <Typography className="m-2 mb-4" style="h1">
-          {t("posts.create_post.title")}
+          {t("posts.createPost.title")}
         </Typography>
         <Form categories={categories} handleSubmit={handleSubmit} />
       </div>

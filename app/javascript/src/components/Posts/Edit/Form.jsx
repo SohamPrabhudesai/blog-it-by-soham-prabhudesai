@@ -91,12 +91,12 @@ const Form = ({ t, post }) => {
           <div className="flex h-full w-full flex-col justify-between gap-7 p-4">
             <div className="flex w-full items-center justify-between px-4">
               <Typography className="m-2 mb-4" style="h1">
-                {t("posts.edit_post.title")}
+                {t("posts.editPost.title")}
               </Typography>
               <div className="flex h-fit items-center gap-2">
                 {post.status === "draft" && post.updated_at && (
                   <Typography className="mr-2 text-white" style="body2">
-                    {t("posts.draft.saved_at", {
+                    {t("posts.draft.savedAt", {
                       time: formatDate(post.updated_at),
                     })}
                   </Typography>
@@ -114,7 +114,7 @@ const Form = ({ t, post }) => {
                   }}
                 />
                 <Button
-                  label={t("posts.create_post.cancel")}
+                  label={t("posts.createPost.cancel")}
                   size="small"
                   style="secondary"
                   onClick={() => history.goBack()}
@@ -122,8 +122,8 @@ const Form = ({ t, post }) => {
                 <ActionDropdown
                   label={
                     isPublish
-                      ? t("posts.edit_form.publish")
-                      : t("posts.edit_form.save_draft")
+                      ? t("posts.editForm.publish")
+                      : t("posts.editForm.save_draft")
                   }
                   onClick={submitForm}
                 >
@@ -136,7 +136,7 @@ const Form = ({ t, post }) => {
                         submitRouteRef.current = routes.myposts;
                       }}
                     >
-                      <Typography>{t("posts.edit_form.save_draft")}</Typography>
+                      <Typography>{t("posts.editForm.save_draft")}</Typography>
                     </MenuItem>
                     <MenuItem
                       className="w-full p-2 hover:cursor-pointer"
@@ -146,7 +146,7 @@ const Form = ({ t, post }) => {
                         submitRouteRef.current = routes.myposts;
                       }}
                     >
-                      <Typography>{t("posts.edit_form.publish")}</Typography>
+                      <Typography>{t("posts.editForm.publish")}</Typography>
                     </MenuItem>
                   </Menu>
                 </ActionDropdown>
@@ -156,7 +156,7 @@ const Form = ({ t, post }) => {
                       style="danger"
                       onClick={() => setIsDeleteAlertOpen(true)}
                     >
-                      {t("posts.edit_post.delete")}
+                      {t("posts.editPost.delete")}
                     </Dropdown.MenuItem.Button>
                   </Dropdown.Menu>
                 </Dropdown>
@@ -166,10 +166,10 @@ const Form = ({ t, post }) => {
               required
               className="w-full"
               error={touched.title && errors.title}
-              label={t("posts.create_form.title")}
+              label={t("posts.createForm.title")}
               maxLength={MAX_POST_TITLE_LENGTH}
               name="title"
-              placeholder={t("posts.create_form.titlePlaceholder")}
+              placeholder={t("posts.createForm.titlePlaceholder")}
               size="large"
               value={values.title}
               labelProps={{
@@ -185,10 +185,10 @@ const Form = ({ t, post }) => {
               isSearchable
               required
               error={touched.category && errors.category}
-              label={t("posts.create_form.category")}
+              label={t("posts.createForm.category")}
               name="category"
               options={categories}
-              placeholder={t("posts.create_form.categoryPlaceholder")}
+              placeholder={t("posts.createForm.categoryPlaceholder")}
               size="large"
               values={values.category}
               labelProps={{
@@ -206,10 +206,10 @@ const Form = ({ t, post }) => {
               required
               className="w-full"
               error={touched.description && errors.description}
-              label={t("posts.create_form.description")}
+              label={t("posts.createForm.description")}
               maxLength={MAX_POST_DESCRIPTION_LENGTH}
               name="description"
-              placeholder={t("posts.create_form.descriptionPlaceholder")}
+              placeholder={t("posts.createForm.descriptionPlaceholder")}
               size="large"
               value={values.description}
               labelProps={{

@@ -3,7 +3,7 @@ const routes = {
   authentication: {
     signup: "/signup",
     login: "/login",
-    unauthorized_post_access: "/unauthorized-post-access",
+    unauthorizedPostAccess: "/unauthorized-post-access",
   },
   posts: {
     index: "/posts",

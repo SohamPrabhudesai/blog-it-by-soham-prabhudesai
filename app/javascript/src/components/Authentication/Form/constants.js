@@ -8,53 +8,51 @@ export const MIN_PASSWORD_LENGTH = 6;
 export const SIGNUP_FORM_VALIDATION_SCHEMA = yup.object().shape({
   name: yup
     .string()
-    .required(i18n.t("authentication.form.errors.name_required"))
+    .required(i18n.t("authentication.form.errors.nameRequired"))
     .max(
       MAX_USER_NAME_LENGTH,
-      i18n.t("authentication.form.errors.max_user_name_length_error")
+      i18n.t("authentication.form.errors.maxUserNameLengthError")
     ),
 
   email: yup
     .string()
-    .required(i18n.t("authentication.form.errors.email_required"))
+    .required(i18n.t("authentication.form.errors.emailRequired"))
     .max(
       MAX_USER_EMAIL_LENGTH,
-      i18n.t("authentication.form.errors.max_user_email_length_error")
+      i18n.t("authentication.form.errors.maxUserEmailLengthError")
     ),
 
   password: yup
     .string()
-    .required(i18n.t("authentication.form.errors.password_required"))
+    .required(i18n.t("authentication.form.errors.passwordRequired"))
     .min(
       MIN_PASSWORD_LENGTH,
-      i18n.t("authentication.form.errors.min_password_length_error")
+      i18n.t("authentication.form.errors.minPasswordLengthError")
     ),
 
   password_confirmation: yup
     .string()
-    .required(
-      i18n.t("authentication.form.errors.password_confirmation_required")
-    )
+    .required(i18n.t("authentication.form.errors.passwordConfirmationRequired"))
     .oneOf(
       [yup.ref("password"), null],
-      i18n.t("authentication.form.errors.password_must_match_error")
+      i18n.t("authentication.form.errors.passwordMustMatchError")
     ),
 });
 
 export const LOGIN_FORM_VALIDATION_SCHEMA = yup.object().shape({
   email: yup
     .string()
-    .required(i18n.t("authentication.form.errors.email_required"))
+    .required(i18n.t("authentication.form.errors.emailRequired"))
     .max(
       MAX_USER_EMAIL_LENGTH,
-      i18n.t("authentication.form.errors.max_user_email_length_error")
+      i18n.t("authentication.form.errors.maxUserEmailLengthError")
     ),
 
   password: yup
     .string()
-    .required(i18n.t("authentication.form.errors.password_required"))
+    .required(i18n.t("authentication.form.errors.passwordRequired"))
     .min(
       MIN_PASSWORD_LENGTH,
-      i18n.t("authentication.form.errors.min_password_length_error")
+      i18n.t("authentication.form.errors.minPasswordLengthError")
     ),
 });

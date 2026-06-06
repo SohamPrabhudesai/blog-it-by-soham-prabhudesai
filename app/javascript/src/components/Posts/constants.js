@@ -7,17 +7,17 @@ export const CREATE_POST_FORM_VALIDATION_SCHEMA = yup.object().shape({
   title: yup
     .string()
     .required()
-    .max(MAX_POST_TITLE_LENGTH, i18n.t("posts.errors.max_title_length_error")),
+    .max(MAX_POST_TITLE_LENGTH, i18n.t("posts.errors.maxTitleLengthError")),
 
   description: yup
     .string()
     .required()
     .max(
       MAX_POST_DESCRIPTION_LENGTH,
-      i18n.t("posts.errors.max_description_length_error")
+      i18n.t("posts.errors.maxDescriptionLengthError")
     ),
   category: yup
     .array()
     .required()
-    .min(1, i18n.t("posts.errors.min_categories_error")),
+    .min(1, i18n.t("posts.errors.minCategoriesArray")),
 });

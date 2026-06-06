@@ -37,7 +37,7 @@ export const useShowPost = slug =>
     },
     enabled: !!slug,
     onError: () => {
-      window.location.href = `${routes.authentication.unauthorized_post_access}`;
+      window.location.href = `${routes.authentication.unauthorizedPostAccess}`;
     },
   });
 

@@ -42,11 +42,11 @@ const FiltersPane = ({ isOpen, onClose }) => {
       <Pane.Header>
         <div className="flex justify-between px-4">
           <Typography className="text-neeto-ui-white" style="h1">
-            {t("posts.categories_pane.header")}
+            {t("posts.categoriesPane.header")}
           </Typography>
           <Button
             className="hover: text-neeto-ui-primary-button hover:border-2 hover:border-neeto-ui-border hover:bg-neeto-ui-background"
-            label={t("posts.categories_pane.clear")}
+            label={t("posts.categoriesPane.clear")}
             style="text"
             onClick={resetCategoryFilter}
           />

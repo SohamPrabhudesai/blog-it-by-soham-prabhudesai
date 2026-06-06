@@ -66,14 +66,14 @@ const PostTable = ({ posts, handleDelete, handleStatusChange }) => {
                     onClick={() => handleStatusChange(record)}
                   >
                     {record.status === "published"
-                      ? t("posts.edit_post.unpublish")
-                      : t("posts.edit_post.publish")}
+                      ? t("posts.editPost.unpublish")
+                      : t("posts.editPost.publish")}
                   </Dropdown.MenuItem.Button>
                   <Dropdown.MenuItem.Button
                     style="danger"
                     onClick={() => handleDelete(record.slug)}
                   >
-                    {t("posts.edit_post.delete")}
+                    {t("posts.editPost.delete")}
                   </Dropdown.MenuItem.Button>
                 </Dropdown.Menu>
               </Dropdown>
