@@ -11,7 +11,7 @@ import { getFromLocalStorage } from "utils/storage";
 
 import UnauthorizedPostAccess from "./components/Authentication/Errors/UnauthorizedPostAccess";
 
-const PrivateRoute = () => {
+const AuthenticatedRoutes = () => {
   const authToken = getFromLocalStorage("authToken");
   const isLoggedIn = !either(isNil, isEmpty)(authToken);
   if (!isLoggedIn) {
@@ -35,4 +35,4 @@ const PrivateRoute = () => {
   );
 };
 
-export default PrivateRoute;
+export default AuthenticatedRoutes;
