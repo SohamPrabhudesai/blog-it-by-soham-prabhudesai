@@ -46,7 +46,22 @@
     "label": "Back to home"
   },
   "myposts": {
-    "title": "My Posts"
+    "title": "My Posts",
+    "checkbox": "{{name}}",
+    "columns": "Columns",
+    "status": {
+      "publish": "Publish",
+      "draft": "Draft",
+      "change": "Change status"
+    },
+    "delete": "Delete",
+    "pane": {
+      "submit": "Apply filters",
+      "status": "Status"
+    },
+    "articlesWithCount_one": "{{count}} article",
+    "articlesWithCount_other": "{{count}} articles",
+    "articlesSelected": "{{numSelected}} articles selected out of {{numRows}}"
   },
   "posts": {
     "addPost": "Add a new post",
