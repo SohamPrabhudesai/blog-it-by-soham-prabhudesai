@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom/cjs/react-router-dom.min";
 import routes from "src/routes";
 
+import DeleteAlert from "../Posts/Edit/DeleteAlert";
 import { formatDate } from "../Posts/utils";
 
 const PostTable = ({
@@ -22,6 +23,7 @@ const PostTable = ({
   selectedFilters,
 }) => {
   const [selectedRows, setSelectedRows] = useState([]);
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
   const { t } = useTranslation();
   const { data: { categories = [] } = {} } = useFetchCategories();
   const { mutate: bulkUpdateMyPosts } = useBulkUpdateMyPosts();
@@ -192,7 +194,7 @@ const PostTable = ({
             <Button
               label={t("myposts.delete")}
               style="danger"
-              onClick={handleBulkDelete}
+              onClick={() => setIsDeleteAlertOpen(true)}
             />
           </div>
         )}
@@ -204,6 +206,14 @@ const PostTable = ({
         selectedRowKeys={selectedRows}
         onRowSelect={selectedKeys => {
           setSelectedRows(selectedKeys);
+        }}
+      />
+      <DeleteAlert
+        isOpen={isDeleteAlertOpen}
+        onClose={() => setIsDeleteAlertOpen(false)}
+        onSubmit={() => {
+          handleBulkDelete();
+          setIsDeleteAlertOpen(false);
         }}
       />
     </div>
