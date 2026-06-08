@@ -89,3 +89,14 @@ export const useUpdatePost = () =>
       });
     },
   });
+
+export const useUpdateVote = () =>
+  useMutation({
+    mutationFn: payload => postsApi.updateVote(payload),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.POSTS],
+      });
+    },
+  });

@@ -12,9 +12,12 @@ const update = ({ slug, payload, quiet = false }) => {
   });
 };
 
+const updateVote = ({ slug, vote_type }) =>
+  axios.patch(`/posts/${slug}/vote`, { vote_type });
+
 const show = slug => axios.get(`/posts/${slug}`);
 
 const destroy = slug => axios.delete(`/posts/${slug}`);
 
-const postsApi = { fetch, create, show, update, destroy };
+const postsApi = { fetch, create, show, update, destroy, updateVote };
 export default postsApi;

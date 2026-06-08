@@ -10,9 +10,14 @@ class PostsController < ApplicationController
 
   def index
     @posts = policy_scope(Post)
-    @posts = @posts.includes(:categories, :author)
+    @posts = @posts.includes(:categories, :author, :votes)
+    @current_user = current_user
     if params[:categories].present?
-      @posts = @posts.joins(:categories).where(categories: { id: params[:categories] }).distinct
+      posts_where_params_categories = Post.joins(:categories)
+        .where(categories: { id: params[:categories] })
+        .select(:id)
+
+      @posts = @posts.where(id: posts_where_params_categories)
     end
   end
 

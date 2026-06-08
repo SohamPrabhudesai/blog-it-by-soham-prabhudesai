@@ -6,7 +6,12 @@ json.posts @posts do |post|
     :slug,
     :title,
     :description,
-    :created_at
+    :created_at,
+    :upvotes_count,
+    :downvotes_count,
+    :is_bloggable
+
+  json.current_user_vote_type(post.votes.detect { |vote| vote.user_id == @current_user.id }&.vote_type)
 
   json.author do
     json.extract! post.author,
@@ -19,4 +24,5 @@ json.posts @posts do |post|
       :id,
       :name
   end
+
 end

@@ -54,15 +54,18 @@
       "draft": "Draft",
       "change": "Change status"
     },
+
     "delete": "Delete",
     "pane": {
       "submit": "Apply filters",
       "status": "Status"
     },
+
     "articlesWithCount_one": "{{count}} article",
     "articlesWithCount_other": "{{count}} articles",
     "articlesSelected": "{{numSelected}} articles selected out of {{numRows}}"
   },
+
   "posts": {
     "addPost": "Add a new post",
     "createPost": {
@@ -70,6 +73,9 @@
       "submit": "Create post",
       "cancel": "Cancel"
     },
+
+    "bloggable": "Blog it",
+
     "status": {
       "draft": "Draft"
     },

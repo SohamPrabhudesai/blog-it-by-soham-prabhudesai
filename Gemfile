@@ -60,6 +60,7 @@ group :development, :test do
 
   gem "factory_bot_rails"
 
+  gem "counter_culture"
   gem "faker"
 end
 

@@ -78,12 +78,9 @@ const PostsList = () => {
         <div className="flex flex-col gap-4">
           {posts.map(post => (
             <PostItem
-              author={post.author}
-              categories={post.categories}
-              date={post.created_at}
               key={post.id}
-              slug={post.slug}
-              title={post.title}
+              {...post}
+              netvotes={post.upvotes_count - post.downvotes_count}
             />
           ))}
         </div>
