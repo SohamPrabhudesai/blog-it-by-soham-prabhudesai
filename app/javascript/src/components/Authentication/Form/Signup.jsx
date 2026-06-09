@@ -102,7 +102,7 @@ const Signup = ({ t, handleSubmit }) => (
             <Input
               required
               className="w-full"
-              label={t("authentication.form.password_confirmation")}
+              label={t("authentication.form.passwordConfirmation")}
               labelProps={{ className: "text-lg font-bold" }}
               name="password_confirmation"
               placeholder={t("authentication.form.confirmPasswordPlaceholder")}

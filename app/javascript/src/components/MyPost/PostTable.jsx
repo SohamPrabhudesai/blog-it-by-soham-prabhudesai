@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import { MenuHorizontal } from "@bigbinary/neeto-icons";
 import { Dropdown, Table, Tag, Typography, Button } from "@bigbinary/neetoui";
@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom/cjs/react-router-dom.min";
 import routes from "src/routes";
 
-import DeleteAlert from "../Posts/Edit/DeleteAlert";
+import DeleteAlert from "../commons/DeleteAlert";
 import { formatDate } from "../Posts/utils";
 
 const PostTable = ({
@@ -24,6 +24,10 @@ const PostTable = ({
 }) => {
   const [selectedRows, setSelectedRows] = useState([]);
   const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  const typeRef = useRef(null);
+  const slugRef = useRef(null);
+  const titleRef = useRef(null);
+  const messageRef = useRef(null);
   const { t } = useTranslation();
   const { data: { categories = [] } = {} } = useFetchCategories();
   const { mutate: bulkUpdateMyPosts } = useBulkUpdateMyPosts();
@@ -34,6 +38,15 @@ const PostTable = ({
     id: post.id,
     categories: post?.categories?.map(category => category.name).join(", "),
   }));
+
+  const handleDeleteAlertSubmit = (type, slug = null) => {
+    if (type === "bulk") {
+      handleBulkDelete();
+    } else {
+      handleDelete(slug);
+    }
+    setIsDeleteAlertOpen(false);
+  };
 
   const handleBulkStatusChange = status => {
     const post_ids = selectedRows;
@@ -98,7 +111,15 @@ const PostTable = ({
               </Dropdown.MenuItem.Button>
               <Dropdown.MenuItem.Button
                 style="danger"
-                onClick={() => handleDelete(record.slug)}
+                onClick={() => {
+                  typeRef.current = "single";
+                  slugRef.current = record.slug;
+
+                  titleRef.current = t("posts.editPost.deleteAlert.title");
+                  messageRef.current = t("posts.editPost.deleteAlert.message");
+
+                  setIsDeleteAlertOpen(true);
+                }}
               >
                 {t("posts.editPost.delete")}
               </Dropdown.MenuItem.Button>
@@ -120,7 +141,7 @@ const PostTable = ({
       <div>
         {isEmpty(selectedRows) ? (
           <div className="flex items-center gap-2">
-            <div className="flex gap-2">
+            <div className="flex gap-1">
               <Typography className="text-neeto-ui-white" style="h3">
                 {t("myposts.articlesWithCount", {
                   count: posts.length,
@@ -201,7 +222,19 @@ const PostTable = ({
             <Button
               label={t("myposts.delete")}
               style="danger"
-              onClick={() => setIsDeleteAlertOpen(true)}
+              onClick={() => {
+                typeRef.current = "bulk";
+
+                titleRef.current = t(
+                  "posts.editPost.deleteAlert.selectedTitle"
+                );
+
+                messageRef.current = t(
+                  "posts.editPost.deleteAlert.selectedMessage"
+                );
+
+                setIsDeleteAlertOpen(true);
+              }}
             />
           </div>
         )}
@@ -217,11 +250,12 @@ const PostTable = ({
       />
       <DeleteAlert
         isOpen={isDeleteAlertOpen}
+        message={messageRef.current}
+        slug={slugRef.current}
+        title={titleRef.current}
+        type={typeRef.current}
         onClose={() => setIsDeleteAlertOpen(false)}
-        onSubmit={() => {
-          handleBulkDelete();
-          setIsDeleteAlertOpen(false);
-        }}
+        onSubmit={handleDeleteAlertSubmit}
       />
     </div>
   );

@@ -19,8 +19,7 @@ import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import routes from "src/routes";
 import withT from "utils/withT";
 
-import DeleteAlert from "./DeleteAlert";
-
+import DeleteAlert from "../../commons/DeleteAlert";
 import {
   CREATE_POST_FORM_VALIDATION_SCHEMA,
   MAX_POST_DESCRIPTION_LENGTH,
@@ -123,7 +122,7 @@ const Form = ({ t, post }) => {
                   label={
                     isPublish
                       ? t("posts.editForm.publish")
-                      : t("posts.editForm.save_draft")
+                      : t("posts.editForm.saveDraft")
                   }
                   onClick={submitForm}
                 >
@@ -136,7 +135,7 @@ const Form = ({ t, post }) => {
                         submitRouteRef.current = routes.myposts;
                       }}
                     >
-                      <Typography>{t("posts.editForm.save_draft")}</Typography>
+                      <Typography>{t("posts.editForm.saveDraft")}</Typography>
                     </MenuItem>
                     <MenuItem
                       className="w-full p-2 hover:cursor-pointer"
@@ -224,6 +223,8 @@ const Form = ({ t, post }) => {
       </NeetoUIForm>
       <DeleteAlert
         isOpen={isDeleteAlertOpen}
+        message={t("posts.editPost.deleteAlert.message")}
+        title={t("posts.editPost.deleteAlert.title")}
         onClose={() => setIsDeleteAlertOpen(false)}
         onSubmit={handleDelete}
       />
