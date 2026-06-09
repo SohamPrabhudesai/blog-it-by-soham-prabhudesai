@@ -1,11 +1,24 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { Edit } from "@bigbinary/neeto-icons";
-import { Avatar, Typography, Button, Tag } from "@bigbinary/neetoui";
+import { Download, Edit } from "@bigbinary/neeto-icons";
+import {
+  Avatar,
+  Typography,
+  Button,
+  Tag,
+  Modal,
+  ProgressBar,
+} from "@bigbinary/neetoui";
+import createConsumer from "channels/consumer";
+import { subscribeToReportDownloadChannel } from "channels/reportDownloadChannel";
 import classNames from "classnames";
 import Container from "commons/Container";
 import PageLoader from "commons/PageLoader";
-import { useShowPost } from "hooks/reactQuery/usePostsApi";
+import {
+  useShowPost,
+  useGeneratePostReport,
+  useDownloadPostReport,
+} from "hooks/reactQuery/usePostsApi";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import routes from "src/routes";
@@ -16,9 +29,82 @@ import { formatDate } from "./utils";
 
 const Show = () => {
   const { slug } = useParams();
+
   const { data: { post = {} } = {}, isLoading } = useShowPost(slug);
+
   const currentUserId = getFromLocalStorage("authUserId");
+
   const { t } = useTranslation();
+
+  const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+
+  const [progress, setProgress] = useState(0);
+
+  const { mutateAsync: generatePdf } = useGeneratePostReport();
+
+  const { mutateAsync: downloadReport } = useDownloadPostReport();
+
+  const consumerRef = useRef(null);
+  if (!consumerRef.current) consumerRef.current = createConsumer();
+  const consumer = consumerRef.current;
+  const subscriptionRef = useRef(null);
+
+  const saveAs = ({ blob, fileName }) => {
+    const objectUrl = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = objectUrl;
+    link.setAttribute("download", fileName);
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      window.URL.revokeObjectURL(objectUrl);
+    }, 150);
+  };
+
+  const downloadPdf = async () => {
+    try {
+      const response = await downloadReport(slug);
+
+      saveAs({
+        blob: response.data,
+        fileName: `blogit_${slug}.pdf`,
+      });
+
+      setIsDownloadModalOpen(false);
+    } catch (error) {
+      logger.error(error);
+      setIsDownloadModalOpen(false);
+    }
+  };
+
+  const handleDownload = async () => {
+    setIsDownloadModalOpen(true);
+    setProgress(0);
+
+    subscriptionRef.current?.unsubscribe();
+    subscriptionRef.current = subscribeToReportDownloadChannel({
+      consumer,
+      setProgress,
+      generatePdf: () => generatePdf(slug),
+    });
+  };
+
+  useEffect(() => {
+    if (progress === 100) downloadPdf();
+  }, [progress]);
+
+  useEffect(
+    () => () => {
+      subscriptionRef.current?.unsubscribe();
+      consumerRef.current?.disconnect();
+    },
+    []
+  );
 
   if (isLoading) {
     return (
@@ -42,14 +128,18 @@ const Show = () => {
             {post.status === "draft" && (
               <Tag label={t("posts.status.draft")} style="danger" />
             )}
+            <Button icon={Download} style="text" onClick={handleDownload} />
             <Button
               icon={Edit}
               style="text"
               to={routes.posts.editPost(post.slug)}
-              tooltipProps={{ content: "Edit post", position: "top" }}
               className={classNames({
                 invisible: currentUserId !== post.author.id,
               })}
+              tooltipProps={{
+                content: "Edit post",
+                position: "top",
+              }}
             />
           </div>
         </div>
@@ -66,6 +156,23 @@ const Show = () => {
           {post.description}
         </Typography>
       </div>
+      <Modal
+        className="neeto-ui-theme--dark"
+        closeButton={false}
+        closeOnEsc={false}
+        closeOnOutsideClick={false}
+        isOpen={isDownloadModalOpen}
+      >
+        <Modal.Header>
+          <Typography style="h1">{t("posts.download")}</Typography>
+        </Modal.Header>
+        <Modal.Body>
+          <ProgressBar
+            progressPercentage={progress}
+            progressValue={`${progress}%`}
+          />
+        </Modal.Body>
+      </Modal>
     </Container>
   );
 };

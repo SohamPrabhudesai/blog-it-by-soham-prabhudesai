@@ -59,9 +59,14 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "factory_bot_rails"
-
+  gem "sidekiq", "~> 7.0"
+  gem "wicked_pdf"
+  # wicked_pdf uses the following binary
   gem "counter_culture"
   gem "faker"
+  gem "redis"
+  gem "secvault", "~> 3.1"
+  gem "wkhtmltopdf-binary"
 end
 
 group :development do
@@ -77,3 +82,5 @@ group :test do
   gem "selenium-webdriver"
   gem "simplecov", require: false
 end
+
+gem "tailwindcss-rails", "~> 4.4"

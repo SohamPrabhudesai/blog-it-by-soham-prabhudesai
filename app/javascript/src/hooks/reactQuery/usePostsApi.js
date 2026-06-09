@@ -40,6 +40,15 @@ export const useShowPost = slug =>
       window.location.href = `${routes.authentication.unauthorizedPostAccess}`;
     },
   });
+export const useGeneratePostReport = () =>
+  useMutation({
+    mutationFn: slug => postsApi.generatePdf(slug),
+  });
+
+export const useDownloadPostReport = () =>
+  useMutation({
+    mutationFn: slug => postsApi.download(slug),
+  });
 
 export const useCreatePost = () =>
   useMutation({

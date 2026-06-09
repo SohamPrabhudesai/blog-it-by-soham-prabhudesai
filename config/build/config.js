@@ -20,6 +20,7 @@ const alias = {
   commons: absolutePath("src/components/commons"),
   hooks: absolutePath("src/hooks"),
   constants: absolutePath("src/constants"),
+  channels: absolutePath("src/channels"),
   src: absolutePath("src"),
 };
 

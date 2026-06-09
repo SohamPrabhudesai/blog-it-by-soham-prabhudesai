@@ -1,0 +1,38 @@
+<div class="mb-4 font-bold">Post Details:</div>
+
+<div>
+  <div>
+    <% @post.categories.each do |category| %>
+      <span>
+        <%= category.name %>
+      </span>
+    <% end %>
+  </div>
+
+  <div>
+    <h1>
+      <%= @post.title %>
+    </h1>
+
+    <% if @post.draft? %>
+      <span>
+        Draft
+      </span>
+    <% end %>
+  </div>
+
+  <div>
+    <div>
+      <div>
+        <%= @post.author.name %>
+      </div>
+      <div>
+        <%= @post.created_at.strftime("%B %d, %Y") %>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <%= @post.description %>
+  </div>
+</div>
