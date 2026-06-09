@@ -125,7 +125,15 @@ const Show = () => {
             {post.status === "draft" && (
               <Tag label={t("posts.status.draft")} style="danger" />
             )}
-            <Button icon={Download} style="text" onClick={handleDownload} />
+            <Button
+              icon={Download}
+              style="text"
+              tooltipProps={{
+                content: t("posts.download.tooltip"),
+                position: "top",
+              }}
+              onClick={handleDownload}
+            />
             <Button
               icon={Edit}
               style="text"
@@ -134,7 +142,7 @@ const Show = () => {
                 invisible: currentUserId !== post.author.id,
               })}
               tooltipProps={{
-                content: "Edit post",
+                content: t("posts.editPost.title"),
                 position: "top",
               }}
             />
@@ -161,7 +169,7 @@ const Show = () => {
         isOpen={isDownloadModalOpen}
       >
         <Modal.Header>
-          <Typography style="h1">{t("posts.download")}</Typography>
+          <Typography style="h1">{t("posts.download.modalTitle")}</Typography>
         </Modal.Header>
         <Modal.Body>
           <ProgressBar

@@ -73,7 +73,10 @@
       "submit": "Create post",
       "cancel": "Cancel"
     },
-    "download": "Downloading post",
+    "download": {
+      "modalTitle": "Downloading post",
+      "tooltip": "Download post"
+    },
 
     "bloggable": "Blog it",
 
