@@ -8,6 +8,9 @@ class SessionsController < ApplicationController
     unless @user.authenticate(login_params[:password])
       render_error(t("session.incorrect_credentials"), :unauthorized)
     end
+    if @user.nil?
+      render_error(t("session.not_found"), :not_found)
+    end
   end
 
   def destroy

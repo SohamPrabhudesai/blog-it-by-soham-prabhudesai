@@ -54,9 +54,10 @@
       "draft": "Draft",
       "change": "Change status"
     },
-
+    "forTitle": "found for '{{title}}'",
     "delete": "Delete",
     "pane": {
+      "header": "Filter posts",
       "submit": "Apply filters",
       "status": "Status"
     },

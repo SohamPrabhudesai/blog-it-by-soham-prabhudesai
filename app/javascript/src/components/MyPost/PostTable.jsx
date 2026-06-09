@@ -120,11 +120,18 @@ const PostTable = ({
       <div>
         {isEmpty(selectedRows) ? (
           <div className="flex items-center gap-2">
-            <Typography className="text-neeto-ui-white" style="h3">
-              {t("myposts.articlesWithCount", {
-                count: posts.length,
-              })}
-            </Typography>
+            <div className="flex gap-2">
+              <Typography className="text-neeto-ui-white" style="h3">
+                {t("myposts.articlesWithCount", {
+                  count: posts.length,
+                })}
+              </Typography>
+              {selectedFilters.title !== "" && (
+                <Typography className="text-neeto-ui-white" style="h3">
+                  {t("myposts.forTitle", { title: selectedFilters.title })}
+                </Typography>
+              )}
+            </div>
             {!isEmpty(selectedFilters.categories) && (
               <div>
                 {selectedFilters.categories.map(categoryId => {
