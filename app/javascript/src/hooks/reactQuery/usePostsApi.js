@@ -50,6 +50,17 @@ export const useDownloadPostReport = () =>
     mutationFn: slug => postsApi.download(slug),
   });
 
+export const useDownloadBlogPdf = slug =>
+  useQuery({
+    queryKey: [],
+    queryFn: async () => {
+      const response = await postsApi.download(slug);
+
+      return response.data;
+    },
+    enabled: false,
+  });
+
 export const useCreatePost = () =>
   useMutation({
     mutationFn: payload => postsApi.create(payload),

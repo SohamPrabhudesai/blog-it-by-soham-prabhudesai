@@ -17,7 +17,7 @@ import PageLoader from "commons/PageLoader";
 import {
   useShowPost,
   useGeneratePostReport,
-  useDownloadPostReport,
+  useDownloadBlogPdf,
 } from "hooks/reactQuery/usePostsApi";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -42,7 +42,7 @@ const Show = () => {
 
   const { mutateAsync: generatePdf } = useGeneratePostReport();
 
-  const { mutateAsync: downloadReport } = useDownloadPostReport();
+  const { refetch: downloadBlogPdf } = useDownloadBlogPdf(slug);
 
   const consumerRef = useRef(null);
   if (!consumerRef.current) consumerRef.current = createConsumer();
@@ -66,20 +66,15 @@ const Show = () => {
     }, 150);
   };
 
-  const downloadPdf = async () => {
-    try {
-      const response = await downloadReport(slug);
+  const processPdfDownload = async () => {
+    const response = await downloadBlogPdf(slug);
 
-      saveAs({
-        blob: response.data,
-        fileName: `blogit_${slug}.pdf`,
-      });
+    saveAs({
+      blob: response.data,
+      fileName: `blogit_${slug}.pdf`,
+    });
 
-      setIsDownloadModalOpen(false);
-    } catch (error) {
-      logger.error(error);
-      setIsDownloadModalOpen(false);
-    }
+    setIsDownloadModalOpen(false);
   };
 
   const handleDownload = async () => {
@@ -95,7 +90,9 @@ const Show = () => {
   };
 
   useEffect(() => {
-    if (progress === 100) downloadPdf();
+    if (progress === 100) processPdfDownload();
+    // Disabled eslint rules for useEffect deps because processPdfDownload as a dep isn't intended
+    //eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress]);
 
   useEffect(
