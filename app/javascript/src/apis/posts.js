@@ -17,7 +17,9 @@ const updateVote = ({ slug, vote_type }) =>
 
 const generatePdf = slug => axios.post(`/posts/${slug}/report`);
 const download = slug =>
-  axios.get(`/posts/${slug}/report/download`, { responseType: "blob" });
+  axios.get(`/posts/${slug}/report/download`, {
+    responseType: "blob",
+  });
 
 const show = slug => axios.get(`/posts/${slug}`);
 

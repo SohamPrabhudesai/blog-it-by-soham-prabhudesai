@@ -25,23 +25,17 @@ import routes from "src/routes";
 import { getFromLocalStorage } from "utils/storage";
 
 import CategoryTag from "./Category/Tag";
-import { formatDate } from "./utils";
+import { formatDate, saveAs } from "./utils";
 
 const Show = () => {
-  const { slug } = useParams();
-
-  const { data: { post = {} } = {}, isLoading } = useShowPost(slug);
-
-  const currentUserId = getFromLocalStorage("authUserId");
-
-  const { t } = useTranslation();
-
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
-
   const [progress, setProgress] = useState(0);
 
-  const { mutateAsync: generatePdf } = useGeneratePostReport();
+  const { slug } = useParams();
+  const { data: { post = {} } = {}, isLoading } = useShowPost(slug);
+  const { t } = useTranslation();
 
+  const { mutateAsync: generatePdf } = useGeneratePostReport();
   const { refetch: downloadBlogPdf } = useDownloadBlogPdf(slug);
 
   const consumerRef = useRef(null);
@@ -49,32 +43,18 @@ const Show = () => {
   const consumer = consumerRef.current;
   const subscriptionRef = useRef(null);
 
-  const saveAs = ({ blob, fileName }) => {
-    const objectUrl = window.URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = objectUrl;
-    link.setAttribute("download", fileName);
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => {
-      window.URL.revokeObjectURL(objectUrl);
-    }, 150);
-  };
+  const currentUserId = getFromLocalStorage("authUserId");
 
   const processPdfDownload = async () => {
-    const response = await downloadBlogPdf(slug);
-
-    saveAs({
-      blob: response.data,
-      fileName: `blogit_${slug}.pdf`,
-    });
-
-    setIsDownloadModalOpen(false);
+    try {
+      const { data } = await downloadBlogPdf();
+      saveAs({
+        blob: data,
+        fileName: `blogit_${slug}.pdf`,
+      });
+    } finally {
+      setIsDownloadModalOpen(false);
+    }
   };
 
   const handleDownload = async () => {
