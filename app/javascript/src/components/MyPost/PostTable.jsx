@@ -57,7 +57,7 @@ const PostTable = ({
       title: "Title",
       width: 150,
       render: (_, post) => (
-        <Link to={routes.posts.editPost(post.slug)}>
+        <Link to={routes.posts.showPath(post.slug)}>
           <Typography className="underline">{post.title}</Typography>
         </Link>
       ),
