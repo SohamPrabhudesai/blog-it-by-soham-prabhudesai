@@ -28,7 +28,6 @@ const App = () => {
           <div className="neeto-ui-theme--dark h-screen w-screen overflow-hidden bg-neeto-ui-background">
             <Switch>
               <PrivateRoute
-                con
                 exact
                 component={PostsList}
                 condition={isLoggedIn}
