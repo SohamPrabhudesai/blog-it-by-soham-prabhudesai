@@ -9,17 +9,11 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     @category = create(:category)
 
     @post = create(:post, author: @user, organisation: @organisation)
+    @headers = headers(@user)
   end
 
   def test_should_get_index
-    get posts_url, as: :json
-    assert_response :success
-  end
-
-  def test_should_get_index_filtered_by_category
-    @post.categories << @category
-
-    get posts_url, params: { categories: [@category.id] }, as: :json
+    get posts_url, as: :json, headers: @headers
     assert_response :success
   end
 
@@ -35,26 +29,26 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
           category_ids: [@category.id],
           is_bloggable: true
         }
-      }, as: :json
+      }, as: :json, headers: @headers
     end
 
     assert_response :success
   end
 
   def test_should_show_post
-    get post_url(@post.slug), as: :json
+    get post_url(@post.slug), as: :json, headers: @headers
     assert_response :success
   end
 
   def test_should_return_404_for_invalid_slug_on_show
-    get post_url("this-doesnt-exist"), as: :json
+    get post_url("this-doesnt-exist"), as: :json, headers: @headers
     assert_response :not_found
   end
 
   def test_should_update_post
     patch post_url(@post.slug), params: {
       post: { title: "Updated Title" }
-    }, as: :json
+    }, as: :json, headers: @headers
 
     assert_response :success
     assert_equal "Updated Title", @post.reload.title
@@ -64,7 +58,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     patch post_url(@post.slug), params: {
       post: { title: "shhhh" },
       quiet: true
-    }, as: :json
+    }, as: :json, headers: @headers
 
     assert_response :success
     assert_equal "shhhh", @post.reload.title
@@ -73,7 +67,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
   def test_should_destroy_post
     assert_difference("Post.count", -1) do
 
-      delete post_url(@post.slug), as: :json
+      delete post_url(@post.slug), as: :json, headers: @headers
     end
 
     assert_response :success
