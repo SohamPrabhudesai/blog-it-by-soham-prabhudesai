@@ -111,11 +111,8 @@ const MyPost = () => {
           </div>
         </div>
         <PostTable
-          handleDelete={handleDelete}
-          handleStatusChange={handleStatusChange}
-          posts={posts}
+          {...{ handleDelete, handleStatusChange, posts, tableColumnOptions }}
           selectedFilters={{ title, categories, status }}
-          tableColumnOptions={tableColumnOptions}
         />
       </div>
       <FilterPane

@@ -33,12 +33,8 @@ const FilterPane = ({ isOpen, onClose, t, handleSubmit }) => {
       </Pane.Header>
       <Pane.Body className="flex w-full flex-col items-stretch gap-2 text-center">
         <Form
-          categories={categories}
+          {...{ categories, handleSubmit, status, title, onClose }}
           category={selectedCategories}
-          handleSubmit={handleSubmit}
-          status={status}
-          title={title}
-          onClose={onClose}
         />
       </Pane.Body>
     </Pane>

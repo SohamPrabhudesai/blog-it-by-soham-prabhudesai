@@ -101,12 +101,14 @@ const PostTable = ({
   return (
     <div className="flex flex-col gap-4">
       <PostTableHeader
-        categories={categories}
-        handleBulkStatusChange={handleBulkStatusChange}
-        openBulkDeleteAlert={openBulkDeleteAlert}
-        posts={posts}
-        selectedFilters={selectedFilters}
-        selectedRows={selectedRows}
+        {...{
+          categories,
+          handleBulkStatusChange,
+          openBulkDeleteAlert,
+          posts,
+          selectedFilters,
+          selectedRows,
+        }}
       />
       <Table
         rowSelection

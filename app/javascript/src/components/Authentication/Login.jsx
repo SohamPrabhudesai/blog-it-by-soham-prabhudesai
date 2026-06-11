@@ -6,11 +6,8 @@ import LoginForm from "./Form/Login";
 
 const Login = () => {
   const { mutate: loginUser } = useLogin();
-  const handleSubmit = values => {
-    loginUser({
-      email: values.email,
-      password: values.password,
-    });
+  const handleSubmit = ({ email, password }) => {
+    loginUser({ email, password });
   };
 
   return (

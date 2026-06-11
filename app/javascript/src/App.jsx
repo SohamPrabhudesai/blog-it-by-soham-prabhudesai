@@ -32,53 +32,62 @@ const App = () => {
                 component={PostsList}
                 condition={isLoggedIn}
                 path={routes.index}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={CreatePost}
                 condition={isLoggedIn}
                 path={routes.posts.create}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={ShowPost}
                 condition={isLoggedIn}
                 path={routes.posts.show}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={MyPost}
                 condition={isLoggedIn}
                 path={routes.myposts}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={EditPost}
                 condition={isLoggedIn}
                 path={routes.posts.edit}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={UnauthorizedPostAccess}
                 condition={isLoggedIn}
                 path={routes.authentication.unauthorizedPostAccess}
+                redirectRoute={routes.authentication.login}
               />
               <PrivateRoute
                 exact
                 component={Signup}
                 condition={!isLoggedIn}
                 path={routes.authentication.signup}
+                redirectRoute={routes.index}
               />
               <PrivateRoute
                 exact
                 component={Login}
                 condition={!isLoggedIn}
                 path={routes.authentication.login}
+                redirectRoute={routes.index}
               />
               <PrivateRoute
                 component={PageNotFound}
                 condition={isLoggedIn}
                 path="*"
+                redirectRoute={routes.authentication.login}
               />
             </Switch>
           </div>

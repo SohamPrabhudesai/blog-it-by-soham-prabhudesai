@@ -77,11 +77,14 @@ const Form = ({ t, post }) => {
         {({ values, submitForm }) => (
           <div className="flex h-full w-full flex-col justify-between gap-7 p-4">
             <Header
-              isPublish={isPublish}
-              post={post}
-              setIsDeleteAlertOpen={setIsDeleteAlertOpen}
-              setIsPublish={setIsPublish}
-              submitForm={submitForm}
+              {...{
+                isPublish,
+                post,
+                setIsDeleteAlertOpen,
+                setIsPublish,
+                submitForm,
+                submitRouteRef,
+              }}
             />
             <Input
               required
