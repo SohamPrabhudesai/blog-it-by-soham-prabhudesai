@@ -16,6 +16,23 @@ import { Login, Signup } from "./components/Authentication";
 import UnauthorizedPostAccess from "./components/Authentication/Errors/UnauthorizedPostAccess";
 import PrivateRoute from "./components/commons/PrivateRoute";
 
+const AUTHENTICATED_ROUTES = [
+  { path: routes.index, component: PostsList },
+  { path: routes.posts.create, component: CreatePost },
+  { path: routes.posts.show, component: ShowPost },
+  { path: routes.posts.edit, component: EditPost },
+  { path: routes.myposts, component: MyPost },
+  {
+    path: routes.authentication.unauthorizedPostAccess,
+    component: UnauthorizedPostAccess,
+  },
+];
+
+const AUTHENTICATION_ROUTES = [
+  { path: routes.authentication.signup, component: Signup },
+  { path: routes.authentication.login, component: Login },
+];
+
 const App = () => {
   const authToken = getFromLocalStorage("authToken");
   const isLoggedIn = !either(isNil, isEmpty)(authToken);
@@ -27,62 +44,26 @@ const App = () => {
           <ToastContainer />
           <div className="neeto-ui-theme--dark h-screen w-screen overflow-hidden bg-neeto-ui-background">
             <Switch>
-              <PrivateRoute
-                exact
-                component={PostsList}
-                condition={isLoggedIn}
-                path={routes.index}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={CreatePost}
-                condition={isLoggedIn}
-                path={routes.posts.create}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={ShowPost}
-                condition={isLoggedIn}
-                path={routes.posts.show}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={MyPost}
-                condition={isLoggedIn}
-                path={routes.myposts}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={EditPost}
-                condition={isLoggedIn}
-                path={routes.posts.edit}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={UnauthorizedPostAccess}
-                condition={isLoggedIn}
-                path={routes.authentication.unauthorizedPostAccess}
-                redirectRoute={routes.authentication.login}
-              />
-              <PrivateRoute
-                exact
-                component={Signup}
-                condition={!isLoggedIn}
-                path={routes.authentication.signup}
-                redirectRoute={routes.index}
-              />
-              <PrivateRoute
-                exact
-                component={Login}
-                condition={!isLoggedIn}
-                path={routes.authentication.login}
-                redirectRoute={routes.index}
-              />
+              {AUTHENTICATED_ROUTES.map(({ path, component }) => (
+                <PrivateRoute
+                  exact
+                  component={component}
+                  condition={isLoggedIn}
+                  key={path}
+                  path={path}
+                  redirectRoute={routes.authentication.login}
+                />
+              ))}
+              {AUTHENTICATION_ROUTES.map(({ path, component }) => (
+                <PrivateRoute
+                  exact
+                  component={component}
+                  condition={!isLoggedIn}
+                  key={path}
+                  path={path}
+                  redirectRoute={routes.index}
+                />
+              ))}
               <PrivateRoute
                 component={PageNotFound}
                 condition={isLoggedIn}
