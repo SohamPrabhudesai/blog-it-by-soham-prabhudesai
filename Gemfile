@@ -59,7 +59,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "factory_bot_rails"
-  gem "sidekiq", "~> 7.0"
+  gem "sidekiq", "~> 8.0"
   gem "wicked_pdf"
   # wicked_pdf uses the following binary
   gem "counter_culture"
